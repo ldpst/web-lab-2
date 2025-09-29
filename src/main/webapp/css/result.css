@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+#mid-panel {
+    min-width: 150px;
+    width: 800px;
+    box-shadow: 0 1px 100px rgba(0, 0, 0, 0.5);
+    background-color: rgba(255, 255, 255, 0.90);
+}
+
+#screen {
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    justify-content: center;
+
+
+    background-image: url("../resources/monkey.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+
+    background-color: rgba(0, 0, 0, 0);
+
+    display: flex;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#table-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.table-scroll-wrapper {
+    width: 85%;
+    margin: 20px auto;
+    max-height: 400px;
+    overflow: auto;
+    border: 1px solid #9e9d9d;
+    border-top-left-radius: 15px;
+    scrollbar-width: auto;
+    scrollbar-color: rgb(143, 191, 135) rgb(227, 225, 225);
+    scroll-padding: 10px;
+}
+
+/*.table-scroll-wrapper::-webkit-scrollbar {*/
+/*    width: 8px;     !* толщина вертикального скролла *!*/
+/*    height: 8px;    !* толщина горизонтального *!*/
+/*}*/
+
+#res-table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#res-table td {
+    border: #9e9d9d solid 1px;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 200px;
+}
+
+#res-table th {
+    padding: 0;
+    margin: 0;
+}
+
+.res-header-div {
+    background-color: rgb(143, 191, 135);
+    border: #9e9d9d solid 1px;
+    border-bottom: none;
+    border-top-left-radius: 15px;
+}
+
+.right-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#gen-button {
+    cursor: pointer;
+    border-radius: 15px;
+    border: #9e9d9d solid 1px;
+    width: 150px;
+    height: 40px;
+    background-color: #a8c9a3;
+    font-size: 20px;
+    font-family: 'Comic Sans MS', serif;
+}
+
+#gen-button:hover {
+    background-color: #99c193;
+}
+
+#gen-button:active {
+    background-color: #8ac380;
+}

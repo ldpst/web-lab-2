@@ -1,0 +1,256 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+#screen {
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    justify-content: center;
+
+
+    background-image: url("../resources/monkey.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+
+    display: flex;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#mid-panel {
+    min-width: 150px;
+    width: 800px;
+    box-shadow: 0 1px 100px rgba(0, 0, 0, 0.5);
+    background-color: rgba(255, 255, 255, 0.90);
+}
+
+#table-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+#graph-table {
+    width: 100%;
+}
+
+#graph-table tr {
+    height: 100%;
+}
+
+#graph-table tr td {
+    width: 50%;
+    padding: 0;
+}
+
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.select-headers {
+    display: flex;
+    justify-content: space-between;
+    padding: 3%;
+}
+
+.select-header {
+    font-size: 20px;
+    font-family: 'Comic Sans MS', serif;
+}
+
+.btns {
+    display: flex;
+    flex-direction: column;
+    border: #9e9d9d solid 1px;
+    border-radius: 15px;
+    width: 100%;
+    position: relative;
+}
+
+.x-btn {
+    cursor: pointer;
+}
+
+.x-btn.selected {
+    border: black solid 1px;
+    border-radius: 3px;
+    background: #8ac380;
+}
+
+.input-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.error {
+    position: absolute;
+    top: 90%;
+    left: auto;
+    background: #ffe0e0;
+    color: red;
+    font-size: 13px;
+    padding: 4px 8px;
+    border: 1px solid red;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+#send-error {
+    display: none;
+    margin-top: 1px;
+}
+
+#x-error {
+    display: none;
+}
+
+#y-error {
+    display: none;
+}
+
+#overlay-error {
+    display: none;
+}
+
+#send-btn {
+    cursor: pointer;
+    border-radius: 15px;
+    border: #9e9d9d solid 1px;
+    width: 150px;
+    height: 40px;
+    margin-right: 10px;
+    background-color: #a8c9a3;
+    font-size: 20px;
+    font-family: 'Comic Sans MS', serif;
+}
+
+#send-btn:hover {
+    background-color: #99c193;
+}
+
+#send-btn:active {
+    background-color: #8ac380;
+}
+
+#graph-container {
+    position: relative;
+    width: 440px;
+    height: 440px;
+    border: #9e9d9d solid 1px;
+    border-radius: 15px;
+    aspect-ratio: 1 / 1;
+}
+
+#graph-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+#overlay-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.table-scroll-wrapper {
+    width: 85%;
+    margin: 20px auto;
+    max-height: 400px;
+    overflow: auto;
+    border: 1px solid #9e9d9d;
+    border-top-left-radius: 15px;
+    scrollbar-width: auto;
+    scrollbar-color: rgb(143, 191, 135) rgb(227, 225, 225);
+    scroll-padding: 10px;
+}
+
+/*.table-scroll-wrapper::-webkit-scrollbar {*/
+/*    width: 8px;     !* толщина вертикального скролла *!*/
+/*    height: 8px;    !* толщина горизонтального *!*/
+/*}*/
+
+#res-table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#res-table td {
+    border: #9e9d9d solid 1px;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 200px;
+}
+
+#res-table th {
+    padding: 0;
+    margin: 0;
+}
+
+.res-header-div {
+    background-color: rgb(143, 191, 135);
+    border: #9e9d9d solid 1px;
+    border-bottom: none;
+    border-top-left-radius: 15px;
+}
+
+svg text {
+    font: italic 16px arial;
+    fill: black
+}
+
+.figures {
+    fill: rgb(143, 191, 135);
+}
+
+
+.chart {
+    width: fit-content;
+    padding: 10px;
+}
+
+#clear-btn {
+    cursor: pointer;
+    border-radius: 15px;
+    border: #9e9d9d solid 1px;
+    width: 150px;
+    height: 40px;
+    background-color: #a8c9a3;
+    font-size: 20px;
+    font-family: 'Comic Sans MS', serif;
+}
+
+#clear-btn:hover {
+    background-color: #99c193;
+}
+
+#clear-btn:active {
+    background-color: #8ac380;
+}
+
+
+/** {*/
+/*    border: aqua solid 1px;*/
+/*}*/
+
+/*table {*/
+/*    background-color: green;*/
+/*}*/
+
+/*tr {*/
+/*    background-color: red;*/
+/*}*/
+
+/*td {*/
+/*    background-color: brown;*/
+/*}*/
