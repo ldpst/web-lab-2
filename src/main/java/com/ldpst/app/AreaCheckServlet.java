@@ -25,12 +25,11 @@ public class AreaCheckServlet extends HttpServlet {
 
         Map<String, BigDecimal> requestBody;
         try {
-            requestBody = RequestManager.parseRequestBody(x, y, r);
+            requestBody = RequestManager.parseRequestBody(x, y, r) // miss ;
         } catch (NumberFormatException | NullPointerException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
-
 
         boolean check = Checker.check(requestBody);
         ShootHandlerBean shootHandlerBean = (ShootHandlerBean) getServletContext().getAttribute("shootHandler");
