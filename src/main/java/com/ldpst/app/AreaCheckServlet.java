@@ -42,7 +42,7 @@ public class AreaCheckServlet extends HttpServlet {
 
         shootHandlerBean.add(shootResult);
 
-        RequestDispatcher dispatcher = request.getRequestDispatcher("/views/result.jsp");
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/views/result.jsp") // miss ;
         dispatcher.forward(request, response);
     }
 
