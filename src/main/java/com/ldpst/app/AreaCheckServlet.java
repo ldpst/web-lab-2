@@ -25,7 +25,7 @@ public class AreaCheckServlet extends HttpServlet {
 
         Map<String, BigDecimal> requestBody;
         try {
-            requestBody = RequestManager.parseRequestBody(x, y, r) // miss ;
+            requestBody = RequestManager.parseRequestBody(x, y, r);
         } catch (NumberFormatException | NullPointerException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
