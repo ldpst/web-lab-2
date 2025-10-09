@@ -31,6 +31,7 @@ public class AreaCheckServlet extends HttpServlet {
             return;
         }
 
+
         boolean check = Checker.check(requestBody);
         ShootHandlerBean shootHandlerBean = (ShootHandlerBean) getServletContext().getAttribute("shootHandler");
 
