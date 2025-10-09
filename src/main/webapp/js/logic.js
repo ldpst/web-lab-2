@@ -1,10 +1,9 @@
 import {drawGraph} from "./graph.js"
+import {clearAllPoints, renderAllPoints} from "./graphOverlay.js";
 
 let selected = null;
 const home = "http://localhost:8080";
 
-
-drawGraph(1);
 
 window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
@@ -29,11 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (r != null) {
         rSelect.value = r;
         drawGraph(r);
+        renderAllPoints(r);
     }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-    const getUrl = home + "/api/shoots"
+    const getUrl = home + "/api"
     fetch(getUrl, {
         method: "GET"
     }).then(request => {
@@ -46,6 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log(error)
     });
 
+    const rSelect = document.getElementById("r-select");
+
+    drawGraph(rSelect.value);
+    renderAllPoints(rSelect.value);
 
     const xButtons = document.querySelectorAll('.x-btn');
     const xSelect = document.getElementById("x-select");
@@ -59,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("yInput", yInput.value);
     });
 
-    const rSelect = document.getElementById("r-select");
 
     rSelect.addEventListener("change", (event) => {
         localStorage.setItem("rSelect", event.target.value);
@@ -96,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ;
 
 function clearTable() {
+    clearAllPoints();
     const table = document.getElementById("res-table");
     const rows = table.rows;
 

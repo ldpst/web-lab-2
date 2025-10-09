@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/api/shoots")
+@WebServlet("/iternal/shoots")
 public class ShootsServlet extends HttpServlet {
     private static final ObjectMapper mapper = new ObjectMapper();
 

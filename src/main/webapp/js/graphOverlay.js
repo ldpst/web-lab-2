@@ -1,7 +1,17 @@
 const overlaySvg = document.getElementById("overlay-svg");
-
 const rSelect = document.getElementById("r-select");
 let R = rSelect.value;
+
+function savePoints(points) {
+    localStorage.setItem('savedPoints', JSON.stringify(points));
+}
+
+function loadPoints() {
+    const saved = localStorage.getItem('savedPoints');
+    return saved ? JSON.parse(saved) : [];
+}
+
+let points = loadPoints();
 
 function getSvgSize() {
     const rect = overlaySvg.getBoundingClientRect();
@@ -48,7 +58,28 @@ overlaySvg.addEventListener("mouseleave", () => {
 
 let pointsGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
 overlaySvg.appendChild(pointsGroup);
-let circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+
+export function renderAllPoints(newR) {
+    R = newR;
+    while (pointsGroup.firstChild) {
+        pointsGroup.removeChild(pointsGroup.firstChild);
+    }
+
+    const {width, height} = getSvgSize();
+
+    points.forEach(point => {
+        const pixelCoords = toPixelCoords(point.x, point.y, width, height);
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", pixelCoords.px);
+        circle.setAttribute("cy", pixelCoords.py);
+        circle.setAttribute("r", 4);
+        circle.setAttribute("fill", point.color || "red");
+        circle.setAttribute("title", `X=${point.x.toFixed(2)}, Y=${point.y.toFixed(2)}`);
+
+        pointsGroup.appendChild(circle);
+    });
+}
 
 overlaySvg.addEventListener("click", (e) => {
     R = rSelect.value;
@@ -61,14 +92,19 @@ overlaySvg.addEventListener("click", (e) => {
 
     let coords = toGraphCoords(px, py, width, height);
 
-    circle.setAttribute("cx", px);
-    circle.setAttribute("cy", py);
-    circle.setAttribute("r", 4);
-    circle.setAttribute("fill", "red");
+    const newPoint = {
+        x: parseFloat(coords.x.toFixed(3)),
+        y: parseFloat(coords.y.toFixed(3)),
+        r: parseFloat(R),
+        timestamp: new Date().toISOString(),
+        color: "green"
+    };
 
-    circle.setAttribute("title", `X=${coords.x.toFixed(2)}, Y=${coords.y.toFixed(2)}`);
+    points.push(newPoint);
 
-    pointsGroup.appendChild(circle);
+    savePoints(points);
+
+    renderAllPoints(R);
 
     console.log("Clicked:", coords);
     shoot(coords.x.toFixed(3), coords.y.toFixed(3), R);
@@ -100,8 +136,6 @@ function shoot(x, y, R) {
 
     document.body.appendChild(form);
     form.submit();
-
-
 }
 
 function checkY(str, error) {
@@ -119,15 +153,30 @@ function checkY(str, error) {
 }
 
 function toGraphCoords(px, py, width, height) {
-    let scale = width / (2 * R) * 0.8;
-    let x = (px - width / 2) / scale;
-    let y = -(py - height / 2) / scale;
+    const baseScale = 88 / R;
+    const actualScale = (width / 440) * baseScale;
+
+    let x = (px - width / 2) / actualScale;
+    let y = -(py - height / 2) / actualScale;
     return {x, y};
 }
 
 function toPixelCoords(x, y, width, height) {
-    let scale = width / (2 * R);
-    let px = x * scale + width / 2;
-    let py = -y * scale + height / 2;
+    const baseScale = 88 / R;
+    const actualScale = (width / 440) * baseScale;
+
+    let px = x * actualScale + width / 2;
+    let py = -y * actualScale + height / 2;
     return {px, py};
 }
+
+export function clearAllPoints() {
+    points = [];
+    savePoints(points);
+    renderAllPoints(R);
+}
+
+rSelect.addEventListener('change', function() {
+    R = rSelect.value;
+    renderAllPoints(R);
+});

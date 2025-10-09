@@ -1,5 +1,7 @@
 package com.ldpst.app;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ldpst.beans.ShootHandlerBean;
 import com.ldpst.utils.RequestManager;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,6 +15,7 @@ import java.util.Map;
 
 @WebServlet("/api")
 public class ControllerServlet extends HttpServlet {
+    private static final ObjectMapper mapper = new ObjectMapper();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -39,6 +42,12 @@ public class ControllerServlet extends HttpServlet {
             dispatcher.forward(request, response);
         }
 
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/iternal/shoots");
+        dispatcher.forward(request, response);
     }
 
     @Override
