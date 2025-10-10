@@ -24,7 +24,10 @@ jobs:
 
       - name: Build WAR
         run: ./gradlew clean build
-
+        
+      - name: Rename WAR
+        run: cp build/libs/*.war build/libs/ROOT.war
+        
       - name: Copy WAR to server
         uses: appleboy/scp-action@v0.1.7
         with:
