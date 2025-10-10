@@ -47,6 +47,7 @@ jobs:
           port: ${{ secrets.SERVER_PORT }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            /home/studs/s466690/wildfly/wildfly-30.0.0.Final/bin/jboss-cli.sh --connect --controller=127.0.0.1:39990 command=:shutdown
-            nohup /home/studs/s466690/wildfly/wildfly-30.0.0.Final/bin/standalone.sh -c standalone.xml > wildfly.log 2>&1 &
+            cd /home/studs/s466690/wildfly/wildfly-30.0.0.Final/bin
+            ./jboss-cli.sh --connect --controller=127.0.0.1:39990 command=:shutdown
+            nohup ./standalone.sh -c standalone.xml > wildfly.log 2>&1 &
             echo "Deployment complete"
