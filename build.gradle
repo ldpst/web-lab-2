@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'war'
+    id "com.github.spotbugs" version "5.1.3"
 }
 
 group = 'com.ldpst'
@@ -25,6 +26,21 @@ dependencies {
     implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
 
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.3'
+
+    spotbugsPlugins "com.github.spotbugs:spotbugs:4.7.3"
+}
+
+spotbugs {
+    toolVersion = "4.7.3"
+    effort = "max"
+    reportLevel = "high"
+}
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask) {
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
 }
 
 test {
