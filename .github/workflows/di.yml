@@ -1,4 +1,4 @@
-name: Deploy WAR to Remote Server
+name: DI
 
 on:
   push:
@@ -34,6 +34,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: ${{ secrets.WAR_SOURCE }}
           target: ${{ secrets.WAR_TARGET }}
+          debug: true
 
       - name: Restart Wildfly
         uses: appleboy/ssh-action@v1.1.0
