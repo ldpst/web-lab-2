@@ -1,0 +1,46 @@
+name: Deploy WAR to Remote Server
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: change permission to gradlew
+        run: chmod +x ./gradlew
+
+      - name: Build WAR
+        run: ./gradlew clean build
+
+      - name: Copy WAR to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: ${{ secrets.WAR_SOURCE }}
+          target: ${{ secrets.WAR_TARGET }}
+
+      - name: Restart Wildfly
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SH_PRIVATE_KEY }}
+          script: |
+            /home/studs/s466690/wildfly/wildfly-30.0.0.Final/bin/jboss-cli.sh --connect --controller=127.0.0.1:39990 command=:shutdown
+            nohup /home/studs/s466690/wildfly/wildfly-30.0.0.Final/bin/standalone.sh -c standalone.xml > wildfly.log 2>&1 &
+            echo "Deployment complete"
