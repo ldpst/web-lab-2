@@ -1,0 +1,7 @@
+rules:
+  - id: java-deprecated-api
+    pattern: |
+      $OBJ.getBytes($ENCODING)
+    message: "Deprecated or unsafe API usage. Check documentation for alternatives."
+    languages: [java]
+    severity: WARNING

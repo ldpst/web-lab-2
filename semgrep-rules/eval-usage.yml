@@ -1,0 +1,7 @@
+rules:
+  - id: java-runtime-exec
+    pattern: |
+      Runtime.getRuntime().exec($COMMAND)
+    message: "Use of Runtime.exec detected. Validate input to avoid command injection."
+    languages: [java]
+    severity: ERROR
