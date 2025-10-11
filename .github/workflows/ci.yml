@@ -36,9 +36,7 @@ jobs:
         run: pip install semgrep
 
       - name: Run Semgrep
-        run: semgrep \
-          --config=p/java,security-audit/java \
-          --json --output semgrep_results.json --verbose
+        run: semgrep --config=p/java,security-audit/java --json --output semgrep_results.json --verbose
 
       - name: Upload results
         if: always()
