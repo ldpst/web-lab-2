@@ -1,10 +1,6 @@
 rules:
   - id: java-null-check
-    pattern: |
-      $VAR.method($ARGS)
-    metavariables:
-      VAR:
-        type: Object
-    message: "Possible NullPointerException. Consider adding a null check."
+    pattern: $VAR.$METHOD($ARGS)
+    message: "Possible NullPointerException. Consider adding a null check before using this object."
     languages: [java]
     severity: WARNING
