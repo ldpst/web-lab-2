@@ -58,13 +58,6 @@ public class AreaCheckServlet extends HttpServlet {
         String duration = Math.round(((System.nanoTime() - startTime) / 1e6) * 1e6) / 1e6 + " ms";
         shootResult.setDuration(duration);
 
-        nullTest(new Object());
-
         return shootResult;
     }
-
-    private String nullTest(Object object) {
-        return object.toString();
-    }
-
 }
