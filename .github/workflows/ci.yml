@@ -36,7 +36,7 @@ jobs:
         run: pip install semgrep
 
       - name: Run Semgrep
-        run: semgrep --config ./semgrep-rules/ --verbose
+        run: semgrep --config=p/java --verbose
 
       - name: Upload results
         if: always()
