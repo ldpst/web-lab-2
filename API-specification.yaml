@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Web Lab 3
+  version: 1.0.0
+paths:
+  /api:
+    post:
+      summary: Перенаправление запроса на /iternal/areacheck в зависимости от присутствия координат в запросе
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                x:
+                  type: double
+                y:
+                  type: double
+                r:
+                  type: double
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            text/html:
+              schema:
+        '400':
+          description: Не валидные данные
+          content:
+            text/html:
+              schema:
+
+    get:
+      summary: Перенаправляет запрос на /iternal/shoots
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    x:
+                      type: double
+                    y:
+                      type: double
+                    r:
+                      type: double
+                    date:
+                      type: string
+                    check:
+                      type: boolean
+                    duration:
+                      type: string
+
+  /iternal/shoots:
+    get:
+      summary: Получить список всех проверок на факт попадания координат в область
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    x:
+                      type: double
+                    y:
+                      type: double
+                    r:
+                      type: double
+                    date:
+                      type: string
+                    check:
+                      type: boolean
+                    duration:
+                      type: string
+
+  /iternal/areacheck:
+    post:
+      summary: Проверяет факт попадания координат в область и перенаправляет на результирующую страницу
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            text/html:
+              schema:
+        '400':
+          description: Не валидные данные
+          content:
+            text/html:
+              schema:
+  /api/clear:
+    post:
+      summary: Очистить список попаданий
+      responses:
+        '204':
+          description: Нет содержимого
