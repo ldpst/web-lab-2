@@ -1,0 +1,8 @@
+rules:
+  - id: java-sql-injection
+    patterns:
+      - pattern: |
+          Statement.executeQuery($SQL + $USER_INPUT)
+    message: "Potential SQL injection: avoid concatenating user input directly"
+    languages: [java]
+    severity: ERROR
